@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minuman Segar - Kasir</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div><div class="eyebrow">APLIKASI KASIR</div><h1>Minuman Segar</h1></div>
+  <nav><a href="{{ url_for('index') }}">Kasir</a><a href="{{ url_for('ringkasan') }}">Riwayat Penjualan</a></nav>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="notice {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  <div class="intro"><div><h2>Menu minuman</h2><p>Pilih minuman dan masukkan jumlah pesanan.</p></div><span class="pill">10 pilihan menu</span></div>
+  <section class="layout">
+    <div class="panel">
+      <h3>Daftar menu</h3>
+      <form action="{{ url_for('tambah') }}" method="post">
+        <label for="pilihan">Pilih minuman</label>
+        <select name="pilihan" id="pilihan" required>
+          <option value="">-- Pilih menu --</option>
+          {% for nama, harga in menu %}
+            <option value="{{ loop.index }}">{{ nama }} — {{ rupiah(harga) }}</option>
+          {% endfor %}
+        </select>
+        <label for="jumlah">Jumlah</label>
+        <input type="number" name="jumlah" id="jumlah" min="1" value="1" required>
+        <button class="button" type="submit">+ Tambahkan ke keranjang</button>
+      </form>
+      <div class="menu-grid">
+        {% for nama, harga in menu %}
+          <div class="menu-card"><span>{{ "%02d"|format(loop.index) }}</span><strong>{{ nama }}</strong><b>{{ rupiah(harga) }}</b></div>
+        {% endfor %}
+      </div>
+    </div>
+    <aside class="panel">
+      <h3>Keranjang belanja</h3>
+      {% if keranjang %}
+        <div class="cart-list">
+        {% for item in keranjang %}
+          <div class="cart-item">
+            <div><strong>{{ item.nama }}</strong><small>{{ item.jumlah }} × {{ rupiah(item.harga) }}</small></div>
+            <div class="cart-right"><b>{{ rupiah(item.subtotal) }}</b>
+              <form action="{{ url_for('hapus', nomor=loop.index0) }}" method="post"><button class="remove" type="submit">Hapus</button></form>
+            </div>
+          </div>
+        {% endfor %}
+        </div>
+        <div class="total"><span>Total</span><strong>{{ rupiah(total) }}</strong></div>
+        <form action="{{ url_for('checkout') }}" method="post" class="checkout">
+          <label for="nama_pelanggan">Nama pelanggan</label>
+          <input id="nama_pelanggan" name="nama_pelanggan" placeholder="Masukkan nama pelanggan" required>
+          <label for="bayar">Uang pembayaran (Rp)</label>
+          <input id="bayar" name="bayar" type="number" min="{{ total }}" placeholder="Contoh: 50000" required>
+          <button class="button pay" type="submit">Proses pembayaran</button>
+        </form>
+      {% else %}
+        <div class="empty"><div class="empty-icon">🧋</div><strong>Keranjang masih kosong</strong><p>Tambahkan minuman dari daftar menu.</p></div>
+      {% endif %}
+    </aside>
+  </section>
+</main>
+<footer>Minuman Segar · Sistem Penjualan</footer>
+</body>
+</html>

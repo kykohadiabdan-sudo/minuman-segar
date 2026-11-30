@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riwayat Penjualan</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header class="topbar"><div><div class="eyebrow">LAPORAN</div><h1>Riwayat Penjualan</h1></div><nav><a href="{{ url_for('index') }}">Kembali ke kasir</a></nav></header>
+<main class="container"><section class="panel">
+  <h2>Ringkasan penjualan</h2>
+  {% if tabel %}
+  <div class="table-wrap"><table><thead><tr><th>No.</th><th>Pelanggan</th><th>Nama Minuman</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th></tr></thead><tbody>
+  {% for item in tabel %}<tr><td>{{ loop.index }}</td><td>{{ item.Pelanggan }}</td><td>{{ item["Nama Minuman"] }}</td><td>{{ rupiah(item.Harga) }}</td><td>{{ item.Jumlah }}</td><td>{{ rupiah(item.Subtotal) }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <div class="total"><span>Total seluruh penjualan</span><strong>{{ rupiah(total_penjualan) }}</strong></div>
+  {% else %}<div class="empty"><strong>Belum ada penjualan</strong><p>Transaksi yang selesai akan muncul di sini selama aplikasi berjalan.</p></div>{% endif %}
+</section></main></body></html>

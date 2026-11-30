@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Struk Pembelian</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="receipt-page"><main class="receipt">
+  <div class="receipt-head"><div class="receipt-logo">🧋</div><h1>MINUMAN SEGAR</h1><p>STRUK PEMBELIAN</p></div>
+  <div class="receipt-meta"><span>Pelanggan</span><strong>{{ transaksi.nama_pelanggan }}</strong></div>
+  <div class="dashed"></div>
+  {% for item in transaksi["items"] %}
+    <div class="receipt-line"><strong>{{ item.nama }}</strong><span>{{ item.jumlah }} × {{ rupiah(item.harga) }}</span></div>
+    <div class="receipt-sub">Subtotal <b>{{ rupiah(item.subtotal) }}</b></div>
+  {% endfor %}
+  <div class="dashed"></div>
+  <div class="receipt-total"><span>Total</span><strong>{{ rupiah(transaksi.total) }}</strong></div>
+  <div class="receipt-line"><span>Bayar</span><b>{{ rupiah(transaksi.bayar) }}</b></div>
+  <div class="receipt-line"><span>Kembalian</span><b>{{ rupiah(transaksi.kembalian) }}</b></div>
+  <p class="thanks">Terima kasih telah membeli!<br>Selamat menikmati minuman Anda.</p>
+  <div class="actions no-print"><button class="button" onclick="window.print()">Cetak struk</button><a class="button secondary" href="{{ url_for('index') }}">Transaksi baru</a></div>
+</main></body></html>
